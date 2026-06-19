@@ -1,0 +1,49 @@
+# Full stack: PostgreSQL + FastAPI backend + nginx-served React frontend.
+# Run everything with:  docker compose up --build
+#   Frontend  -> http://localhost:3000
+#   API docs  -> http://localhost:8000/docs
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: movie
+      POSTGRES_PASSWORD: moviepass
+      POSTGRES_DB: movieexplorer
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U movie -d movieexplorer']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://movie:moviepass@db:5432/movieexplorer
+      CORS_ORIGINS: http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '8000:8000'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c "import urllib.request,sys;
+          sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health').status==200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - '3000:80'
+
+volumes:
+  db-data:
