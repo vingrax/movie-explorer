@@ -23,7 +23,7 @@ A full-stack web application for exploring movies, actors, directors, and genres
 
 ---
 
-## Quick start with Docker (recommended)
+## Quick start with Docker
 
 The only prerequisite is Docker (with Compose). From the project root:
 
