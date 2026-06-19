@@ -172,3 +172,4 @@ movie-explorer/
     └── Dockerfile
 ```
 
+P.S Used AI for scafffolding and Readme generation.
