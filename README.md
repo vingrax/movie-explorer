@@ -172,10 +172,3 @@ movie-explorer/
     └── Dockerfile
 ```
 
----
-
-## Data & configuration
-
-- The catalogue is seeded from a curated dataset (`backend/app/seed/seed_data.json`) of well-known films, with directors and actors reused across movies so the relationships and filters are meaningful.
-- **Ratings and reviews are mock data.** Each movie has an average rating from the dataset, and a few sample reviews are generated for each movie for display purposes.
-- Configuration is via environment variables (see `backend/.env.example` and `frontend/.env.example`). The key one is `DATABASE_URL`; when unset, the backend uses a local SQLite file.
